@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krutarth's Portfolio</title>
+<style>
+  :root{
+    --bg:#0d0f10;
+    --bg-soft:#121416;
+    --card:#1a1c1e;
+    --text:#f5f5f5;
+    --muted:#9ca3af;
+    --green:#22c55e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  a{text-decoration:none;color:inherit;}
+
+  /* Navbar */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 6%;
+    position:sticky;
+    top:0;
+    background:rgba(13,15,16,0.85);
+    backdrop-filter:blur(8px);
+    z-index:100;
+    flex-wrap:nowrap;
+    gap:10px;
+  }
+  .logo{font-weight:700;font-size:1.1rem;white-space:nowrap;}
+  .logo span{font-weight:400;color:var(--muted);}
+  nav{margin-left:auto;overflow-x:auto;}
+  nav ul{display:flex;gap:32px;list-style:none;justify-content:flex-end;}
+  nav a{color:var(--muted);font-size:0.95rem;transition:color .2s;}
+  nav a:hover, nav a.active{color:var(--text);}
+
+  /* Hero */
+  .hero{
+    padding:80px 6% 60px;
+  }
+  .hero h1{
+    font-size:2.6rem;
+    line-height:1.2;
+    font-weight:800;
+  }
+  .hero h1 .highlight{color:var(--green);}
+  .hero p{
+    margin-top:18px;
+    color:var(--muted);
+    max-width:520px;
+    font-size:1rem;
+    line-height:1.6;
+  }
+  .btn-primary{
+    display:inline-block;
+    margin-top:28px;
+    background:var(--green);
+    color:#0d0f10;
+    font-weight:600;
+    padding:14px 32px;
+    border-radius:30px;
+    box-shadow:0 0 20px rgba(34,197,94,.35);
+    transition:transform .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+
+  /* Skills */
+  .section{
+    padding:60px 6%;
+  }
+  .eyebrow{color:var(--muted);font-size:.95rem;margin-bottom:8px;}
+  .section h2{font-size:2.2rem;font-weight:800;margin-bottom:40px;}
+  .group-title{font-size:1.3rem;font-weight:700;margin:36px 0 24px;}
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(90px, 1fr));
+    gap:28px;
+    max-width:760px;
+  }
+  .skill-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .skill-icon{
+    width:64px;height:64px;
+    background:var(--card);
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.6rem;
+    border:1px solid #232527;
+    padding:12px;
+  }
+  .skill-icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  .skill-item span{font-size:.85rem;color:var(--muted);text-align:center;}
+
+  /* Steps */
+  .steps{max-width:1000px;margin-top:30px;}
+  .step{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:24px 0;
+    border-bottom:1px solid #1f2123;
+  }
+  .step-left{display:flex;align-items:center;gap:30px;}
+  .step-num{color:var(--muted);font-size:1rem;width:30px;}
+  .step-title{font-size:1.15rem;font-weight:700;}
+  .step-desc{color:var(--muted);font-size:.95rem;}
+
+  /* Toggle */
+  .toggle-wrap{
+    display:flex;
+    justify-content:center;
+    margin:50px 0;
+  }
+  .toggle{
+    display:flex;
+    background:var(--card);
+    border-radius:30px;
+    padding:6px;
+    border:1px solid #232527;
+  }
+  .toggle button{
+    border:none;
+    background:transparent;
+    color:var(--muted);
+    padding:12px 26px;
+    border-radius:24px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .toggle button.active{
+    background:var(--bg);
+    color:var(--text);
+  }
+  .toggle button.code-btn{color:var(--green);}
+
+  /* Coding hero */
+  .code-hero{
+    text-align:center;
+    padding:30px 6% 60px;
+  }
+  .code-hero h2{
+    font-size:2.4rem;
+    font-weight:800;
+  }
+  .code-hero h2 .web-cursive{
+    font-family:'Brush Script MT', cursive;
+    color:#ec4899;
+    font-size:2.6rem;
+  }
+  .code-hero p{
+    margin-top:16px;
+    color:var(--muted);
+  }
+
+  /* Tag cards */
+  .tags-row{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    gap:30px;
+    max-width:1000px;
+    margin:60px auto 0;
+    text-align:center;
+  }
+  .tag-card h3{font-size:1.2rem;font-weight:700;margin-bottom:6px;}
+  .tag-card.design h3{color:#38bdf8;}
+  .tag-card.dev h3{color:var(--green);}
+  .tag-card.coding h3{color:#ec4899;}
+  .tag-card p{color:var(--muted);font-size:.9rem;}
+
+  /* About */
+  .about-eyebrow{color:var(--muted);}
+  .about-title{font-size:2.4rem;font-weight:800;margin:10px 0;}
+  .about-sub{color:var(--muted);}
+
+  /* Projects */
+  .project-card{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    background:var(--card);
+    border:1px solid #232527;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:40px;
+  }
+  .project-thumb{
+    flex:1 1 280px;
+    min-height:280px;
+    background:#222426;
+    border-radius:14px;
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    padding:20px;
+  }
+  .project-thumb .num{
+    position:absolute;
+    top:10px;left:20px;
+    font-size:4rem;
+    font-weight:800;
+    color:rgba(255,255,255,.05);
+  }
+  .project-info{flex:1 1 280px;}
+  .project-info h3{font-size:1.6rem;font-weight:800;margin-bottom:6px;}
+  .project-info .sub{color:var(--muted);margin-bottom:14px;}
+  .tag-list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+  .tag-pill{
+    background:#26282a;
+    color:var(--muted);
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:.8rem;
+  }
+  .project-meta{color:var(--muted);font-size:.85rem;margin-bottom:20px;}
+  .github-btn{
+    display:inline-block;
+    padding:12px 26px;
+    border-radius:30px;
+    font-weight:700;
+    color:#0d0f10;
+  }
+  .case-study{flex:2 1 400px;}
+  .case-study h4{font-size:1.3rem;font-weight:800;margin-bottom:10px;border-bottom:2px solid #ec4899;padding-bottom:14px;}
+  .case-block{border-bottom:1px solid #232527;padding:14px 0;}
+  .case-block .label{font-size:.8rem;font-weight:700;letter-spacing:.5px;margin-bottom:6px;}
+  .case-block p{color:var(--muted);font-size:.92rem;line-height:1.5;}
+  .stat-row{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0;}
+  .stat-box{
+    flex:1 1 100px;
+    background:#1a1c1e;
+    border:1px solid #ec4899;
+    border-radius:10px;
+    text-align:center;
+    padding:12px 8px;
+  }
+  .stat-box .val{font-size:1.3rem;font-weight:800;color:#ec4899;}
+  .stat-box .lbl{font-size:.7rem;color:var(--muted);margin-top:4px;}
+  .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.88rem;color:var(--muted);}
+  .results-grid li{margin-left:16px;}
+
+  /* Gallery */
+  .gallery-eyebrow{color:var(--muted);}
+  .gallery-title{font-size:2.4rem;font-weight:800;margin:10px 0 30px;}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  .gallery-item{
+    background:var(--card);
+    border-radius:14px;
+    aspect-ratio:1/1;
+    border:1px solid #232527;
+  }
+
+  /* Contact */
+  .cta-box{text-align:center;padding:60px 6%;}
+  .cta-box h2{font-size:2rem;font-weight:800;line-height:1.3;}
+  .social-icons{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:40px;
+  }
+  .social-icons a{
+    width:50px;height:50px;
+    border:1px solid #232527;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .contact-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:40px;
+    margin-top:40px;
+  }
+  .contact-info{flex:1 1 280px;}
+  .contact-info p{color:var(--muted);line-height:1.6;margin-bottom:30px;}
+  .info-row{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+  .info-icon{
+    width:46px;height:46px;
+    border-radius:50%;
+    background:#16291e;
+    color:var(--green);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .info-row .label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .info-row .value{font-weight:600;}
+  .social-row{display:flex;gap:14px;margin-top:10px;}
+  .social-row a{
+    width:42px;height:42px;
+    border-radius:50%;
+    background:#1a1c1e;
+    border:1px solid #232527;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .contact-form{flex:1 1 320px;}
+  .form-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;}
+  .form-group{flex:1 1 200px;}
+  .form-group label{display:block;font-size:.85rem;margin-bottom:8px;font-weight:600;}
+  .form-group input, .form-group textarea{
+    width:100%;
+    background:#1a1c1e;
+    border:1px solid #232527;
+    border-radius:10px;
+    padding:14px;
+    color:var(--text);
+    font-family:inherit;
+  }
+  .form-group textarea{min-height:120px;resize:vertical;}
+  .send-btn{
+    width:100%;
+    background:var(--green);
+    color:#0d0f10;
+    font-weight:700;
+    padding:16px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(34,197,94,.35);
+  }
+
+  .big-name{
+    text-align:center;
+    font-size:13vw;
+    font-weight:800;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--green);
+    margin-top:60px;
+    line-height:1;
+  }
+  .copyright{text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px;}
+
+  /* Preloader */
+  #preloader{
+    position:fixed;
+    inset:0;
+    background:var(--bg);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  #preloader.hide{
+    opacity:0;
+    visibility:hidden;
+  }
+  #counter{
+    font-size:5rem;
+    font-weight:900;
+    line-height:1;
+  }
+  .preloader-line{
+    width:220px;
+    height:2px;
+    background:linear-gradient(to right, var(--green) 60%, #333 60%);
+    margin:18px 0;
+  }
+  .preloader-label{
+    font-size:.85rem;
+    letter-spacing:3px;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  body.loading{overflow:hidden;}
+
+  footer{
+    text-align:center;
+    padding:40px 6%;
+    color:var(--muted);
+    font-size:.85rem;
+    border-top:1px solid #1f2123;
+  }
+</style>
+</head>
+<body class="loading">
+
+<div id="preloader">
+  <div id="counter">0</div>
+  <div class="preloader-line"></div>
+  <div class="preloader-label">KRUTARTH'S PORTFOLIO</div>
+</div>
+
+
+<header>
+  <div class="logo">Krutarth's <span>Portfolio</span></div>
+  <nav>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Hey There<br>I'm <span class="highlight">Krutarth</span></h1>
+  <p>I design and develop high-quality website user experiences and elegant websites for forward-thinking brands.</p>
+  <a href="#contact" class="btn-primary">Say Hello</a>
+</section>
+
+<section class="section" id="skills">
+  <div class="eyebrow">What I'm good at</div>
+  <h2>Skills &amp; Interests</h2>
+
+  <div class="group-title">Development</div>
+  <div class="skills-grid">
+    <div class="skill-item"><div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"></div><span>HTML</span></div>
+    <div class="skill-item"><div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"></div><span>CSS</span></div>
+    <div class="skill-item"><div class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"></div><span>JavaScript</span></div>
+  </div>
+
+  <div class="group-title">Designing</div>
+  <div class="skills-grid">
+    <div class="skill-item"><div class="skill-icon">🎭</div><span>Canva</span></div>
+    <div class="skill-item"><div class="skill-icon">🎯</div><span>Figma</span></div>
+  </div>
+
+  <div class="group-title">Tools</div>
+  <div class="skills-grid">
+    <div class="skill-item"><div class="skill-icon">💻</div><span>VS Code</span></div>
+    <div class="skill-item"><div class="skill-icon">🐙</div><span>GitHub</span></div>
+    <div class="skill-item"><div class="skill-icon">▲</div><span>Vercel</span></div>
+  </div>
+</section>
+
+<section class="section" id="approach">
+  <div class="eyebrow">My Approach</div>
+  <h2>How I Create a Website</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-left"><div class="step-num">01</div><div class="step-title">Understand the Goal</div></div>
+      <div class="step-desc">Purpose &amp; Target Users</div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">02</div><div class="step-title">Research &amp; Inspiration</div></div>
+      <div class="step-desc">References &amp; Best Practices</div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">03</div><div class="step-title">Plan Structure</div></div>
+      <div class="step-desc">Layout &amp; Responsiveness</div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">04</div><div class="step-title">Design UI</div></div>
+      <div class="step-desc">Spacing, Colors &amp; Typography</div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">05</div><div class="step-title">Development</div></div>
+      <div class="step-desc">Clean &amp; Scalable Code</div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">06</div><div class="step-title">Test &amp; Optimize</div></div>
+      <div class="step-desc">Performance &amp; Accessibility</div>
+    </div>
+    <div class="step">
+      <div class="step-left"><div class="step-num">07</div><div class="step-title">Deploy &amp; Improve</div></div>
+      <div class="step-desc">Launch &amp; Continuous Updates</div>
+    </div>
+  </div>
+
+  <div class="toggle-wrap">
+    <div class="toggle">
+      <button id="designBtn" class="active" onclick="showTab('design')">Design 🎨</button>
+      <button id="codeBtn" class="code-btn" onclick="showTab('code')">Code &lt;/&gt;</button>
+    </div>
+  </div>
+
+  <div id="designTab" class="code-hero">
+    <h2>I love building intuitive and <span class="web-cursive">Elegant</span> designs.</h2>
+    <p>UI focused designs using Canva with clean modern layouts.</p>
+  </div>
+
+  <div id="codeTab" class="code-hero" style="display:none;">
+    <h2>I love to code <span class="web-cursive">Web</span> apps.</h2>
+    <p>High performance websites using HTML, CSS, JavaScript &amp; React.</p>
+  </div>
+
+  <div class="tags-row">
+    <div class="tag-card design">
+      <h3>Design</h3>
+      <p>UI</p>
+    </div>
+    <div class="tag-card dev">
+      <h3>Coding/Development</h3>
+      <p>Frontend Development</p>
+    </div>
+    <div class="tag-card coding">
+      <h3>Coding</h3>
+      <p>Web Development</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-eyebrow">Just Ordinary</div>
+  <h2 class="about-title">About Me</h2>
+  <p class="about-sub">section who loves the web</p>
+</section>
+
+<script>
+function showTab(tab){
+  const designTab = document.getElementById('designTab');
+  const codeTab = document.getElementById('codeTab');
+  const designBtn = document.getElementById('designBtn');
+  const codeBtn = document.getElementById('codeBtn');
+  if(tab === 'design'){
+    designTab.style.display = 'block';
+    codeTab.style.display = 'none';
+    designBtn.classList.add('active');
+    codeBtn.classList.remove('active');
+  } else {
+    designTab.style.display = 'none';
+    codeTab.style.display = 'block';
+    codeBtn.classList.add('active');
+    designBtn.classList.remove('active');
+  }
+}
+</script>
+
+<section class="section" id="projects">
+  <div class="eyebrow">Things I've Built</div>
+  <h2>My Works</h2>
+
+  <!-- Project 1 -->
+  <div class="project-card">
+    <div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:30px;">
+      <div style="flex:1 1 280px;">
+        <div class="project-thumb"><span class="num">01</span></div>
+        <h3 style="margin-top:20px;">Sweetora</h3>
+        <p class="sub">Online Sweet Shop</p>
+        <div class="tag-list">
+          <span class="tag-pill">React</span>
+          <span class="tag-pill">Tailwind CSS</span>
+          <span class="tag-pill">Express.js</span>
+          <span class="tag-pill">Node.js</span>
+        </div>
+        <p class="project-meta">2024 · Full Stack Developer</p>
+        <a href="#" class="github-btn" style="background:#ec4899;">GitHub Repo</a>
+      </div>
+      <div class="case-study">
+        <h4>Case Study</h4>
+        <div class="case-block">
+          <div class="label" style="color:#ec4899;">01 OVERVIEW</div>
+          <p>Sweetora is a full-stack e-commerce platform built to let users discover, filter, and order traditional Indian sweets online with a seamless shopping experience.</p>
+        </div>
+        <div class="case-block">
+          <div class="label" style="color:#ec4899;">02 CHALLENGE</div>
+          <p>Local sweet shops had zero digital presence. Customers had to physically visit stores with no way to browse products, check availability, or place orders.</p>
+        </div>
+        <div class="case-block">
+          <div class="label" style="color:#ec4899;">03 SOLUTION</div>
+          <p>Built a React SPA with a component-based cart system, real-time product filtering, and an Express.js REST API for order management. Used Tailwind for styling.</p>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="val">5+</div><div class="lbl">API ENDPOINTS</div></div>
+          <div class="stat-box"><div class="val">100%</div><div class="lbl">RESPONSIVE</div></div>
+          <div class="stat-box"><div class="val">3</div><div class="lbl">CORE MODULES</div></div>
+          <div class="stat-box"><div class="val">2x</div><div class="lbl">FASTER LOAD</div></div>
+        </div>
+        <div class="case-block" style="border:none;">
+          <div class="label" style="color:#ec4899;">04 RESULTS</div>
+          <ul class="results-grid">
+            <li>Fully responsive across all devices</li>
+            <li>Cart state managed globally with Context API</li>
+            <li>REST API with CRUD for products & orders</li>
+            <li>Deployed on Vercel + Render</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-card">
+    <div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:30px;">
+      <div style="flex:1 1 280px;">
+        <div class="project-thumb"><span class="num">02</span></div>
+        <h3 style="margin-top:20px;">StepX</h3>
+        <p class="sub">Online Shoe Shop</p>
+        <div class="tag-list">
+          <span class="tag-pill">PHP</span>
+          <span class="tag-pill">MySQL</span>
+          <span class="tag-pill">HTML</span>
+          <span class="tag-pill">CSS</span>
+          <span class="tag-pill">JavaScript</span>
+        </div>
+        <p class="project-meta">2023 · Frontend + Backend Developer</p>
+        <a href="#" class="github-btn" style="background:#38bdf8;">GitHub Repo</a>
+      </div>
+      <div class="case-study">
+        <h4 style="border-color:#38bdf8;">Case Study</h4>
+        <div class="case-block">
+          <div class="label" style="color:#38bdf8;">01 OVERVIEW</div>
+          <p>StepX is a server-rendered shoe e-commerce store with a PHP/MySQL backend, featuring product browsing, category filtering, and cart management.</p>
+        </div>
+        <div class="case-block">
+          <div class="label" style="color:#38bdf8;">02 CHALLENGE</div>
+          <p>Needed a full-stack e-commerce solution without modern JS frameworks — built entirely with vanilla PHP, MySQL, and plain HTML/CSS/JS for maximum compatibility.</p>
+        </div>
+        <div class="case-block">
+          <div class="label" style="color:#38bdf8;">03 SOLUTION</div>
+          <p>Designed a multi-page PHP application with session-based cart, MySQL database for products & users, and dynamic filtering via query parameters.</p>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box" style="border-color:#38bdf8;"><div class="val" style="color:#38bdf8;">3</div><div class="lbl">DB TABLES</div></div>
+          <div class="stat-box" style="border-color:#38bdf8;"><div class="val" style="color:#38bdf8;">100%</div><div class="lbl">VANILLA STACK</div></div>
+          <div class="stat-box" style="border-color:#38bdf8;"><div class="val" style="color:#38bdf8;">5+</div><div class="lbl">FILTER OPTIONS</div></div>
+          <div class="stat-box" style="border-color:#38bdf8;"><div class="val" style="color:#38bdf8;">0</div><div class="lbl">JS FRAMEWORKS</div></div>
+        </div>
+        <div class="case-block" style="border:none;">
+          <div class="label" style="color:#38bdf8;">04 RESULTS</div>
+          <ul class="results-grid">
+            <li>Session-based cart persisting across pages</li>
+            <li>MySQL relational schema for products & users</li>
+            <li>Filter with zero JS framework</li>
+            <li>Clean responsive layout on all screen sizes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 3 -->
+  <div class="project-card">
+    <div style="flex:1 1 100%;display:flex;flex-wrap:wrap;gap:30px;">
+      <div style="flex:1 1 280px;">
+        <div class="project-thumb"><span class="num">03</span></div>
+        <h3 style="margin-top:20px;">Portfolio</h3>
+        <p class="sub">Personal Website</p>
+        <div class="tag-list">
+          <span class="tag-pill">React</span>
+          <span class="tag-pill">CSS</span>
+          <span class="tag-pill">Vite</span>
+          <span class="tag-pill">Web3Forms</span>
+        </div>
+        <p class="project-meta">2025 · Designer & Developer</p>
+        <a href="#" class="github-btn" style="background:var(--green);">GitHub Repo</a>
+      </div>
+      <div class="case-study">
+        <h4 style="border-color:var(--green);">Case Study</h4>
+        <div class="case-block">
+          <div class="label" style="color:var(--green);">01 OVERVIEW</div>
+          <p>A premium personal portfolio built with React + Vite, featuring smooth scroll animations, a toggle design/code section, floating social icons, and a live contact form.</p>
+        </div>
+        <div class="case-block">
+          <div class="label" style="color:var(--green);">02 CHALLENGE</div>
+          <p>Existing portfolio templates felt generic and lifeless. Needed something that truly reflected personal brand — with micro-animations, a unique layout, and personality.</p>
+        </div>
+        <div class="case-block">
+          <div class="label" style="color:var(--green);">03 SOLUTION</div>
+          <p>Built from scratch in React + Tailwind CSS with GSAP animations, custom toggle slider, scrollytelling project panels, and Web3Forms for a serverless contact form.</p>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box" style="border-color:var(--green);"><div class="val" style="color:var(--green);">1</div><div class="lbl">CSS FRAMEWORK</div></div>
+          <div class="stat-box" style="border-color:var(--green);"><div class="val" style="color:var(--green);">8+</div><div class="lbl">SECTIONS</div></div>
+          <div class="stat-box" style="border-color:var(--green);"><div class="val" style="color:var(--green);">100%</div><div class="lbl">RESPONSIVE</div></div>
+          <div class="stat-box" style="border-color:var(--green);"><div class="val" style="color:var(--green);">60fps</div><div class="lbl">ANIMATIONS</div></div>
+        </div>
+        <div class="case-block" style="border:none;">
+          <div class="label" style="color:var(--green);">04 RESULTS</div>
+          <ul class="results-grid">
+            <li>React + Tailwind CSS component architecture</li>
+            <li>Web3Forms contact integration (no backend)</li>
+            <li>Scroll animations & hover effects</li>
+            <li>Deployed on github pages</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="gallery-eyebrow">Creative Moments</div>
+  <h2 class="gallery-title">Behind the Work</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+    <div class="gallery-item"></div>
+  </div>
+</section>
+
+<section class="cta-box">
+  <h2>Let's create something meaningful and amazing together.</h2>
+  <a href="#contact" class="btn-primary">● Let's Connect</a>
+  <div class="social-icons">
+    <a href="#" aria-label="X">𝕏</a>
+    <a href="#" aria-label="LinkedIn">in</a>
+    <a href="#" aria-label="GitHub">🐙</a>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="eyebrow">Get In Touch</div>
+  <h2>Contact Me</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>Have a project in mind or just want to say hello? Feel free to reach out — I'll get back to you as soon as possible.</p>
+
+      <div class="info-row">
+        <div class="info-icon">✉️</div>
+        <div>
+          <div class="label">EMAIL</div>
+          <div class="value">kp23410056@gmail.com</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="label">LOCATION</div>
+          <div class="value">Gujarat, India</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">in</div>
+        <div>
+          <div class="label">LINKEDIN</div>
+          <div class="value">Krutarth</div>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="#">🐙</a>
+        <a href="#">in</a>
+        <a href="#">𝕏</a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <form onsubmit="event.preventDefault(); alert('Message sent!');">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Krutarth">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="hello@example.com">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:20px;">
+          <label>Subject</label>
+          <input type="text" placeholder="Let's work together!">
+        </div>
+        <div class="form-group" style="margin-bottom:20px;">
+          <label>Message</label>
+          <textarea placeholder="Tell me about your project..."></textarea>
+        </div>
+        <button class="send-btn" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="big-name">Krutarth</div>
+  <div class="copyright">Copyright © 2026 Krutarth<br>created with 💚 by me</div>
+</section>
+
+<footer>
+  Copyright © 2026 Krutarth — created with 💚 by me
+</footer>
+
+<script>
+window.addEventListener('load', function(){
+  var counter = document.getElementById('counter');
+  var preloader = document.getElementById('preloader');
+  if(!counter || !preloader) return;
+
+  var val = 1;
+  var duration = 2500; // total time in ms
+  var startTime = null;
+
+  function step(timestamp){
+    if(!startTime) startTime = timestamp;
+    var elapsed = timestamp - startTime;
+    var progress = Math.min(elapsed / duration, 1);
+    val = Math.max(1, Math.floor(progress * 100));
+    counter.textContent = val;
+
+    if(progress < 1){
+      requestAnimationFrame(step);
+    } else {
+      counter.textContent = 100;
+      setTimeout(function(){
+        preloader.classList.add('hide');
+        document.body.classList.remove('loading');
+        setTimeout(function(){
+          if(preloader && preloader.parentNode){
+            preloader.parentNode.removeChild(preloader);
+          }
+        }, 600);
+      }, 300);
+    }
+  }
+  requestAnimationFrame(step);
+});
+
+// Failsafe: force-remove preloader after 4s no matter what
+setTimeout(function(){
+  var preloader = document.getElementById('preloader');
+  if(preloader){
+    preloader.classList.add('hide');
+    document.body.classList.remove('loading');
+    setTimeout(function(){
+      if(preloader && preloader.parentNode){
+        preloader.parentNode.removeChild(preloader);
+      }
+    }, 600);
+  }
+}, 4000);
+</script>
+
+</body>
+</html>
